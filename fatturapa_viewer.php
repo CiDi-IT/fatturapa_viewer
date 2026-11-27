@@ -28,15 +28,18 @@ class fatturapa_viewer extends rcube_plugin
                 $is_metadata = strpos($filename_lc, '_mt_') !== false;
 
                 // Controllo con parole intere tramite confini di parola (\b)
-                $has_sdi_naming = (
-                    str_starts_with($filename_lc, 'it') ||
-                    preg_match('/\bfattura\b/', $filename_lc) ||
-                    preg_match('/\bricevuta\b/', $filename_lc) ||
-                    preg_match('/\bnotifica\b/', $filename_lc) ||
-                    strpos($filename_lc, '_rc_') !== false ||
-                    strpos($filename_lc, '_ns_') !== false ||
-                    strpos($filename_lc, '_mc_') !== false
-                );
+				$has_sdi_naming = (
+					str_starts_with($filename_lc, 'it') ||
+					str_starts_with($filename_lc, 'sm') ||
+					preg_match('/(^|[^a-z])sm([0-9]|_|-|$)/', $filename_lc) ||
+					preg_match('/([0-9]|_)sm([^a-z]|$)/', $filename_lc) ||
+					preg_match('/\bfattura\b/', $filename_lc) ||
+					preg_match('/\bricevuta\b/', $filename_lc) ||
+					preg_match('/\bnotifica\b/', $filename_lc) ||
+					strpos($filename_lc, '_rc_') !== false ||
+					strpos($filename_lc, '_ns_') !== false ||
+					strpos($filename_lc, '_mc_') !== false
+				);
 
                 if (($is_xml or $is_p7m) and $is_not_daticert and $is_not_postacert and !$is_metadata and $has_sdi_naming) {
                     $has_valid_invoice = true;
